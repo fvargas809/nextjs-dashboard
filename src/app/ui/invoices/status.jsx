@@ -9,6 +9,11 @@ export default function InvoiceStatus({ status }) {
         {
           'bg-gray-100 text-gray-500': status === 'pending',
           'bg-green-500 text-white': status === 'paid',
+          'bg-red-500 text-white': status === 'late',
+          'bg-yellow-500 text-white': status === 'draft',
+          'bg-purple-500 text-white': status === 'overdue',
+
+
         },
       )}
     >
@@ -24,6 +29,25 @@ export default function InvoiceStatus({ status }) {
           <CheckIcon className="ml-1 w-4 text-white" />
         </>
       ) : null}
+      {status === 'late' ? (
+        <>
+          Late
+          <ClockIcon className="ml-1 w-4 text-white" />
+        </>
+      ) : null}
+      {status === 'draft' ? (
+        <>
+          Draft
+          <ClockIcon className="ml-1 w-4 text-white" />
+        </>
+      ) : null}
+      {status === 'overdue' ? (
+        <>
+          Overdue
+          <ClockIcon className="ml-1 w-4 text-white" />
+        </>
+      ) : null}
+
     </span>
   );
 }
